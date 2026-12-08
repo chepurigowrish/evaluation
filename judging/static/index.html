@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Buildathon JudgeHub — 3D Hackathon Evaluation Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <!-- Realistic 3D ambient Google-colored canvas backdrop -->
+  <canvas id="bg-3d-canvas" aria-hidden="true"></canvas>
+
+  <div id="app-shell">
+    <!-- Top Header -->
+    <header class="topbar" id="topbar">
+      <div class="topbar-left">
+        <button class="brand-logo" onclick="navigate('landing')" title="Back to Landing Page">
+          <div class="google-cube-3d" aria-hidden="true">
+            <span class="gc-dot gc-blue"></span>
+            <span class="gc-dot gc-red"></span>
+            <span class="gc-dot gc-yellow"></span>
+            <span class="gc-dot gc-green"></span>
+          </div>
+          <div class="brand-text">
+            <span class="brand-title" id="header-event-name">Buildathon JudgeHub</span>
+            <span class="brand-sub" id="header-event-org">Google Developer Summit</span>
+          </div>
+        </button>
+      </div>
+
+      <nav class="topbar-nav" id="topbar-nav" aria-label="Primary Navigation"></nav>
+
+      <div class="topbar-right" id="topbar-actions"></div>
+    </header>
+
+    <!-- Main Layout -->
+    <div class="workspace-frame" id="workspace-frame">
+      <aside class="sidebar" id="sidebar" aria-label="Workspace Menu"></aside>
+      <main class="main-content" id="main-content">
+        <div class="loading-stage">
+          <div class="spinner-3d"></div>
+          <p>Loading 3D Judging Workspace...</p>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+  <!-- Modal Container -->
+  <div id="modal-root" class="modal-root" hidden></div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>
